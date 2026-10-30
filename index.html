@@ -1,0 +1,99 @@
+<html>
+    <head>
+        <title>CSO 30-0</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+
+    <body>
+ <select id="bgs" onchange="changeBg()">
+        <option value="f">Frequency</option>
+        <option value="r">Ra, Rb</option>
+        <option value="d">Duty cycle</option>
+    </select>
+
+    <h1>FabLab NE555 Frequency Calculator</h1>
+
+    <div id="freq-div">
+   <p>Please enter Ra, Rb, C values:</p>
+    <input type="text" id="ra" type="number" class="txt" placeholder="Enter Ra value in Ohms"/>
+    <select id="sra" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+
+    <input type="text" id="rb" type="number" class="txt" placeholder="Enter Rb value in Ohms"/>
+    <select id="srb" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+    <input type="text" id="c" type="number" class="txt" placeholder="Enter Rb value in F"/>
+    <select id="src" class="select">
+        <option value="1e-9">uF</option>
+        <option value="1e-6">nF</option>
+    </select>
+    <br/>
+
+    <button onclick="onButtonClick()" id="btn1">CALC</button>
+
+    </div>
+
+    <div id="r-div">
+        <p>Please enter Ra, Rb, C values:</p>
+    <input type="text" id="ra" type="number" class="txt" placeholder="Enter Ra value in Ohms"/>
+    <select id="sra" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+
+    <input type="text" id="rb" type="number" class="txt" placeholder="Enter Rb value in Ohms"/>
+    <select id="srb" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+    <input type="text" id="c" type="number" class="txt" placeholder="Enter Rb value in F"/>
+    <select id="src" class="select">
+        <option value="1e-9">uF</option>
+        <option value="1e-6">nF</option>
+    </select>
+    <br/>
+
+    <button onclick="onButtonClick()" id="btn1">CALC</button>
+    </div>
+
+    <div id="dc-div">
+    <p>Please enter Ra, Rb, to calculate Duty cycle:</p>
+    <input type="text" id="ra" type="number" class="txt" placeholder="Enter Ra value in Ohms"/>
+    <select id="sra" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+
+    <input type="text" id="rb" type="number" class="txt" placeholder="Enter Rb value in Ohms"/>
+    <select id="srb" class="sel">
+        <option value="1e0">Ohm</option>
+        <option value="1e3">K</option>
+        <option value="1e6">M</option>
+    </select>
+    <br/>
+
+    <button onclick="onButtonClick()" id="btn1">CALC</button>
+
+    </div>
+ 
+    <div id="results"></div>
+    </body>
+
+    <script src="script.js">
+    </script>
+
+</html>
