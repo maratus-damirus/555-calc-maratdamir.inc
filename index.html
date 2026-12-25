@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>CSO 30-0</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+
+    <body>
+        <select id="bgs" onchange="changeBg()">
+            <option value="f">Frequency</option>
+            <option value="r">Ra, Rb</option>
+            <option value="d">Duty cycle</option>
+        </select>
+
+        <h1>FabLab NE555 Frequency Calculator</h1>
+
+        <!-- 1. Ra, Rb, C -> frequency -->
+        <div id="freq-div">
+            <p>Please enter Ra, Rb, C values:</p>
+            <input type="number" id="ra" class="txt" placeholder="Enter Ra value"/>
+            <select id="sra" class="sel">
+                <option value="1e0">Ohm</option>
+                <option value="1e3">K</option>
+                <option value="1e6">M</option>
+            </select>
+            <br/>
+
+            <input type="number" id="rb" class="txt" placeholder="Enter Rb value"/>
+            <select id="srb" class="sel">
+                <option value="1e0">Ohm</option>
+                <option value="1e3">K</option>
+                <option value="1e6">M</option>
+            </select>
+            <br/>
+
+            <input type="number" id="c" class="txt" placeholder="Enter C value"/>
+            <select id="src" class="sel">
+                <option value="1e-9">nF</option>
+                <option value="1e-6">uF</option>
+            </select>
+            <br/>
+
+            <button onclick="onButtonClick()" id="btn1">CALC</button>
+
+            <div id="results1"></div>
+        </div>
+
+        <!-- 2. f, D, C -> Ra, Rb -->
+        <div id="r-div">
+            <p>Please enter f, D, C values:</p>
+            <input type="number" id="f" class="txt" placeholder="Enter f value"/>
+            <select id="srf" class="sel">
+                <option value="1e0">Hz</option>
+                <option value="1e3">kHz</option>
+                <option value="1e6">MHz</option>
+            </select>
+            <br/>
+
+            <input type="number" id="duty" class="txt" placeholder="Enter D value (50-100)"/> %
+            <br/>
+
+            <input type="number" id="c2" class="txt" placeholder="Enter C value"/>
+            <select id="src2" class="sel">
+                <option value="1e-9">nF</option>
+                <option value="1e-6">uF</option>
+            </select>
+            <br/>
+
+            <button onclick="onButtonClick2()" id="btn2">CALC</button>
+
+            <div id="results2"></div>
+        </div>
+
+        <!-- 3. Ra, Rb -> duty cycle -->
+        <div id="d-div">
+            <p>Please enter Ra, Rb to calculate Duty cycle:</p>
+            <input type="number" id="ra3" class="txt" placeholder="Enter Ra value"/>
+            <select id="sra3" class="sel">
+                <option value="1e0">Ohm</option>
+                <option value="1e3">K</option>
+                <option value="1e6">M</option>
+            </select>
+            <br/>
+
+            <input type="number" id="rb3" class="txt" placeholder="Enter Rb value"/>
+            <select id="srb3" class="sel">
+                <option value="1e0">Ohm</option>
+                <option value="1e3">K</option>
+                <option value="1e6">M</option>
+            </select>
+            <br/>
+
+            <button onclick="onButtonClick3()" id="btn3">CALC</button>
+
+            <div id="results3"></div>
+        </div>
+
+        <!-- PWM signal (p5.js) -->
+        <div id="pwm"></div>
+
+        <script src="p5.min.js"></script>
+        <script src="script.js"></script>
+        <script src="sketch.js"></script>
+    </body>
+</html>
